@@ -1,0 +1,58 @@
+[package]
+name = "claw-link"
+version = "0.1.0"
+edition = "2021"
+description = "OpenClaw Mesh - Decentralized P2P networking node"
+authors = ["OpenClaw"]
+
+[[bin]]
+name = "claw-link"
+path = "src/main.rs"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# P2P networking
+libp2p = { version = "0.55", features = [
+    "tokio",
+    "quic",
+    "noise",
+    "yamux",
+    "identify",
+    "kad",
+    "relay",
+    "dcutr",
+    "ping",
+    "macros",
+] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# HTTP client for signaling
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Crypto / key storage
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+rand = "0.8"
+hex = "0.4"
+
+# Error handling
+anyhow = "1"
+thiserror = "1"
+
+# Configuration
+dirs = "5"
+
+[profile.release]
+opt-level = 3
+lto = true
